@@ -28,3 +28,8 @@ enable_kprobe		kprobe should not be touched by any driver
 
 # drivers should not care about memory pages
 PageMovable	Drivers should not care about memory pages
+
+# These symbols are only exported for WrapFD's KUnit tests; no other driver
+# should use them.
+create_wrapfd	This function is only for KUnit tests; wrapfds are created in userspace
+empty_wrapfd	This function is only for KUnit tests; wrapfds are created in userspace
