@@ -63,14 +63,6 @@ fail_rule(
     visibility = ["//visibility:public"],
 )
 
-# No-op. Do not set it explicitly.
-bool_flag(
-    name = "set_ext_modules",
-    build_setting_default = True,
-    error_message = "--noset_ext_modules is no longer be supported.",
-    visibility = ["//visibility:public"],
-)
-
 string_flag(
     name = "cache_dir",
     build_setting_default = "",

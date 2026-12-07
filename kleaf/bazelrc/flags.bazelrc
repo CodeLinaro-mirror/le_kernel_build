@@ -47,7 +47,6 @@ build --flag_alias=lto=@kleaf//build/kernel/kleaf:lto
 build --flag_alias=notrim=@kleaf//build/kernel/kleaf/impl:force_disable_trim
 build --flag_alias=debug=@kleaf//build/kernel/kleaf:debug
 build --flag_alias=btf_debug_info=@kleaf//build/kernel/kleaf:btf_debug_info
-build --flag_alias=noset_ext_modules=no@kleaf//build/kernel/kleaf:set_ext_modules
 build --flag_alias=gki_build_config_fragment=@kleaf//build/kernel/kleaf:gki_build_config_fragment
 build --flag_alias=defconfig_fragment=@kleaf//build/kernel/kleaf:defconfig_fragment
 build --flag_alias=page_size=@kleaf//build/kernel/kleaf:page_size
