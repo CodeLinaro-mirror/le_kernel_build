@@ -48,11 +48,14 @@ def _create_merge_config_cmd(base_expr, defconfig_fragments_paths_expr, quiet = 
 
             quiet_arg=""
             if {quiet_requested}; then
-                if ${{KERNEL_DIR}}/scripts/kconfig/merge_config.sh -h 2>&1 | grep -q -- "-Q"; then
-                    quiet_arg="-Q"
-                else
-                    echo "WARNING: -Q is not supported by ${{KERNEL_DIR}}/scripts/kconfig/merge_config.sh; quiet mode disabled." >&2
-                fi
+                case "$(${{KERNEL_DIR}}/scripts/kconfig/merge_config.sh -h 2>&1 || true)" in
+                    *-Q*)
+                        quiet_arg="-Q"
+                        ;;
+                    *)
+                        echo "WARNING: -Q is not supported by ${{KERNEL_DIR}}/scripts/kconfig/merge_config.sh; quiet mode disabled." >&2
+                        ;;
+                esac
             fi
 
             # Merge target defconfig into .config from kernel_build
