@@ -24,6 +24,11 @@ build --experimental_ui_max_stdouterr_bytes=-1
 # Make output directories writable so `rm -rf out/` works.
 build --experimental_writable_outputs
 
+# Track stashed sandbox directories in memory to reduce filesystem I/O during
+# sandbox reuse. Upstream Bazel enables this by default starting in Bazel 11
+# (11.0.0-pre.20261028.2); drop this once Kleaf upgrades past that (b/594464297).
+build --experimental_inmemory_sandbox_stashes
+
 # Control auto-load modules
 common --incompatible_autoload_externally=+@rules_cc,-@rules_python,-@rules_shell,-@rules_android,-@rules_java,-@protobuf,-@com_google_protobuf
 common --noincompatible_enable_proto_toolchain_resolution
