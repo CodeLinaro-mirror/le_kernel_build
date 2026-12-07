@@ -35,8 +35,6 @@ executable_dispatcher(
     data = [
         # Prevents --notoolchain_from_sources from being set, and print a nice error message if so.
         "//build/kernel/kleaf:toolchain_from_sources",
-        # Prevents --workaround_btrfs_b292212788 from being set, and print a nice error message if so.
-        "//build/kernel/kleaf:workaround_btrfs_b292212788",
         # Prevents --debug_cache_dir_conflict from being set, and print a nice error message if so.
         "//build/kernel/kleaf:debug_cache_dir_conflict",
     ],
