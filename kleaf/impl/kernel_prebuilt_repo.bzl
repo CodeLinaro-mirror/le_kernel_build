@@ -87,9 +87,6 @@ filegroup(
 
 def _create_top_level_files(repository_ctx, ci_target_mapping):
     bazel_target_name = repository_ctx.attr.target
-    repository_ctx.file("""WORKSPACE.bazel""", """\
-workspace({})
-""".format(repr(repository_ctx.attr.name)))
 
     filegroup_decl_archives = []
     for local_filename in ci_target_mapping.get("download_configs", {}):
