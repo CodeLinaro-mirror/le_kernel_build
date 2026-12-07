@@ -407,14 +407,6 @@ bool_flag(
 
 # No-op. Do not set it explicitly.
 bool_flag(
-    name = "dtc_from_sources",
-    build_setting_default = True,
-    error_message = "--nodtc_from_sources is no longer supported.",
-    visibility = ["//build/kernel:__pkg__"],
-)
-
-# No-op. Do not set it explicitly.
-bool_flag(
     name = "pahole_from_sources",
     build_setting_default = True,
     error_message = "--nopahole_from_sources is no longer supported.",
