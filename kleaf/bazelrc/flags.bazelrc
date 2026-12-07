@@ -15,8 +15,6 @@
 # User defined flags.
 
 # flags that control toolchains
-build --flag_alias=incompatible_disable_hermetic_tools_symlink_source=@kleaf//build/kernel/kleaf:incompatible_disable_hermetic_tools_symlink_source
-build --flag_alias=noincompatible_disable_hermetic_tools_symlink_source=no@kleaf//build/kernel/kleaf:incompatible_disable_hermetic_tools_symlink_source
 build --flag_alias=incompatible_kernel_module_fail=@kleaf//build/kernel/kleaf:incompatible_kernel_module_fail
 build --flag_alias=noincompatible_kernel_module_fail=no@kleaf//build/kernel/kleaf:incompatible_kernel_module_fail
 build --flag_alias=workaround_btrfs_b292212788=@kleaf//build/kernel/kleaf:workaround_btrfs_b292212788

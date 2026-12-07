@@ -405,14 +405,6 @@ config_setting(
     visibility = ["//visibility:public"],
 )
 
-# No-op. Do not set it explicitly.
-bool_flag(
-    name = "incompatible_disable_hermetic_tools_symlink_source",
-    build_setting_default = True,
-    error_message = "--noincompatible_disable_hermetic_tools_symlink_source is no longer supported.",
-    visibility = ["//build/kernel:__pkg__"],
-)
-
 # If true, kernel_module() cannot be used. Use ddk_module() instead.
 # This will be true by default in the future.
 bool_flag(

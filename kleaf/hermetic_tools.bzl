@@ -183,11 +183,6 @@ _hermetic_tools_internal = rule(
         "outer_target_name": attr.string(),
         "deps": attr.label_list(allow_files = True),
         "symlinks": attr.label_keyed_string_dict(allow_files = True),
-        # This is not used. The dependency ensures that
-        # --noincompatible_disable_hermetic_tools_symlink_source is not set.
-        "_disable_symlink_source": attr.label(
-            default = "//build/kernel/kleaf:incompatible_disable_hermetic_tools_symlink_source",
-        ),
         "_use_symlinks": attr.label(
             default = "//build/kernel/kleaf:hermetic_tools_use_symlinks",
         ),
