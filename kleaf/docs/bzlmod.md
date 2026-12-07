@@ -17,33 +17,21 @@ Set up your repo manifest to conform with the following filesystem layout.
 
 ```text
 <workspace_root>/
-    |- WORKSPACE               -> build/kernel/kleaf/bazel.WORKSPACE # Note 1
-    |- WORKSPACE.bzlmod        -> build/kernel/kleaf/bzlmod/bazel.WORKSPACE.bzlmod # Note 1
     |- MODULE.bazel            -> build/kernel/kleaf/bzlmod/bazel.MODULE.bazel
     |- build/
     |    `- kernel/
     |- common/
-    |    `- bazel/constants.scl              # Note 2
+    |    `- bazel/constants.scl              # Note 1
     `- external/
          |- bazelbuild-bazel-central-registry
-         `- <other external repositories>       # Note 3
+         `- <other external repositories>       # Note 2
 ```
 
-**Note 1**: The root `WORKSPACE` and `WORKSPACE.bzlmod` files are present to
-support switching between bzlmod and non-bzlmod builds. During migration to
-bzlmod, you may have an non-empty `WORKSPACE.bzlmod` file for dependencies
-that has not been migrated to bzlmod. After all dependencies and the
-root module migrated to Bzlmod, both files may be removed.
-
-See
-[hybrid mode for gradual migration](https://bazel.build/external/migration#hybrid-mode)
-for details.
-
-**Note 2**: If `bazel/constants.scl` exists elsewhere other than `common/`,
+**Note 1**: If `bazel/constants.scl` exists elsewhere other than `common/`,
 create the symlink `common/bazel/constants.scl` to the file. This may be
 done with `<linkfile>` in your repo manifest.
 
-**Note 3**: A list of external repositories are required for bzlmod to work.
+**Note 2**: A list of external repositories are required for bzlmod to work.
 For the up-to-date list, refer to the repo manifest of the correspoding ACK
 branch.
 
