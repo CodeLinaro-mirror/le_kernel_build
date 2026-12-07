@@ -1280,7 +1280,6 @@ class QuickIntegrationTest(KleafIntegrationTestBase):
         output = self._check_output(
             "cquery",
             [
-                "--gzip_is_pigz",
                 # Use @.*pigz because under bzlmod, the repo name for extensions
                 # are mangled.
                 f'filter("@.*pigz//:pigz$", deps({target}))',

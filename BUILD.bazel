@@ -42,8 +42,6 @@ executable_dispatcher(
 executable_dispatcher(
     name = "gzip",
     src = "@pigz",
-    # Prevents --nogzip_is_pigz from being set, and print a nice error message if so.
-    data = ["//build/kernel/kleaf:gzip_is_pigz"],
     visibility = ["//visibility:private"],
 )
 
