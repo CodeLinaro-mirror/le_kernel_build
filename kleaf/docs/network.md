@@ -14,5 +14,5 @@ Developers will be able to re-enable internet access via `--config=internet`,
 for example:
 
 ```shell
-tools/bazel build //build/kernel/kleaf:docs --config=internet
+tools/bazel build //build/kernel/kleaf/docs --config=internet
 ```
