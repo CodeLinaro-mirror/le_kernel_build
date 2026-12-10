@@ -650,13 +650,6 @@ bool_flag(
     visibility = ["//visibility:public"],
 )
 
-alias(
-    name = "config_stamp",
-    actual = "//build/kernel/kleaf/impl:stamp_value",
-    deprecation = "DO NOT USE. File a bug if you need this.",
-    visibility = ["//visibility:public"],
-)
-
 bool_flag(
     name = "config_release",
     build_setting_default = False,
