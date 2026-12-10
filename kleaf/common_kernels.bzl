@@ -23,7 +23,6 @@ load("//build/kernel/kleaf/artifact_tests:kernel_test.bzl", "initramfs_modules_o
 load("//build/kernel/kleaf/impl:abi/kernel_abi_dist.bzl", "kernel_abi_wrapped_dist_internal")
 load("//build/kernel/kleaf/impl:gki_artifacts.bzl", "gki_artifacts")
 load("//build/kernel/kleaf/impl:image/initramfs.bzl", "initramfs")
-load("//build/kernel/kleaf/impl:image/kernel_images.bzl", "kernel_images_filegroup")
 load("//build/kernel/kleaf/impl:kernel_filegroup_declaration.bzl", "kernel_filegroup_declaration")
 load(
     "//build/kernel/kleaf/impl:kernel_prebuilt_utils.bzl",
@@ -323,12 +322,6 @@ WARNING: common_kernels(modules_superset=) is not set for {}.
         modules_list = gki_system_dlkm_modules,
         fs_types = ["erofs", "ext4"],
         internal_extra_archive_files = system_dlkm_extra_archive_files,
-    )
-
-    kernel_images_filegroup(
-        name = name + "_images",
-        srcs = [name + "_system_dlkm_image"],
-        deprecation = "Use {} instead".format(native.package_relative_label(name + "_system_dlkm_image")),
     )
 
     if build_gki_artifacts:
