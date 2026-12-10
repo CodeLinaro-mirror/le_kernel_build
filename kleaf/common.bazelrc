@@ -50,6 +50,9 @@ build --host_per_file_copt=external/protobuf.*@-Wno-deprecated-declarations
 #   disable it.
 common:no_internet --@@rules_python+//python/config_settings:bootstrap_impl=script
 
+# Prevent Python from writing __pycache__/*.pyc into the source tree (b/595183865).
+common --run_env=PYTHONDONTWRITEBYTECODE=1 --test_env=PYTHONDONTWRITEBYTECODE=1
+
 # Disable rules_rust's automatic sysroot generation globally to align with GBL's
 # bare-metal requirements, ensuring consistent compiler behavior across the workspace.
 common --@@rules_rust+//rust/settings:toolchain_generated_sysroot=false
