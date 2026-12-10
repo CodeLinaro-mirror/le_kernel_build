@@ -17,15 +17,11 @@
 load(":default_host_tools.scl", "DEFAULT_HOST_TOOLS")
 
 visibility([
-    "//build/kernel/kleaf/...",
     "//",  # for root MODULE.bazel
+    "//build/kernel/kleaf/...",
 ])
 
 def _kleaf_host_tools_repo_impl(repository_ctx):
-    repository_ctx.file("WORKSPACE", """\
-workspace(name = "{}")
-""".format(repository_ctx.name))
-
     repository_ctx.file("BUILD.bazel", """\
 exports_files(
     {files},

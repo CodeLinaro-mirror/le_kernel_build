@@ -105,9 +105,6 @@ def _new_kleaf_local_repository_impl(repository_ctx):
             kleaf_repo_dir.get_child(repository_ctx.attr.build_file),
             repository_ctx.path("BUILD.bazel"),
         )
-    repository_ctx.file(repository_ctx.path("WORKSPACE.bazel"), """\
-workspace({name_repr})
-""".format(name_repr = repr(repository_ctx.attr.name)))
 
 new_kleaf_local_repository = repository_rule(
     attrs = _common_attrs() | {
