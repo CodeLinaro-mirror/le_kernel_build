@@ -41,7 +41,6 @@ def _build_modules_image_impl(
         build_command,
         modules_staging_dir,
         *,
-        _set_ext_modules,
         restore_modules_install = None,
         set_ext_modules = None,
         implicit_outputs = None,
@@ -67,7 +66,6 @@ def _build_modules_image_impl(
          returned in `DefaultInfo`).
         additional_inputs: Additional files to be included.
         mnemonic: string to reference the build operation.
-        _set_ext_modules: **DEPRECATED** bool_flag that specifies whether to set EXT_MODULES.
     """
 
     if restore_modules_install == None:
@@ -175,13 +173,6 @@ def _build_modules_image_impl(
 
 _build_modules_image = subrule(
     implementation = _build_modules_image_impl,
-    attrs = {
-        "_set_ext_modules": attr.label(
-            # The dependency here ensures that using
-            #   --noset_ext_modules will break the build.
-            default = "//build/kernel/kleaf:set_ext_modules",
-        ),
-    },
     subrules = [
         debug.print_scripts_subrule,
         utils.get_check_sandbox_cmd,
