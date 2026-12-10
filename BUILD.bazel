@@ -32,10 +32,6 @@ executable_dispatcher(
 executable_dispatcher(
     name = "toybox",
     src = "@toybox",
-    data = [
-        # Prevents --debug_cache_dir_conflict from being set, and print a nice error message if so.
-        "//build/kernel/kleaf:debug_cache_dir_conflict",
-    ],
     visibility = ["//visibility:private"],
 )
 

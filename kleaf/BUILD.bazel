@@ -496,27 +496,6 @@ bool_flag(
     visibility = ["//visibility:public"],
 )
 
-# No longer supported.
-string_flag(
-    name = "debug_cache_dir_conflict",
-    build_setting_default = "none",
-    error_message = "--debug_cache_dir_conflict is no longer supported.",
-    values = [
-        # Attempt to resolve any conflicts.
-        # Wait if there are any conflicts. Build may be slower but the conflicts
-        # should be resolved serially.
-        "resolve",
-        # Detect any conflicts.
-        # Emit a build error if there are any conflicts. This detects any
-        # possible conflicts.
-        "detect",
-        # Do not detect conflicts. If there are any conflicts, this may lead
-        # to obscure errors.
-        "none",
-    ],
-    visibility = ["//visibility:public"],
-)
-
 # Debug flag to control make verbosity
 # E (default): Only print errors (make -s)
 # I: print brief description of make targets being built (make)
