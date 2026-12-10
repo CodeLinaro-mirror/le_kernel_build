@@ -113,9 +113,6 @@ def _attrs():
             executable = True,
             cfg = "exec",
         ),
-        "_debug_cache_dir_conflict": attr.label(
-            default = "//build/kernel/kleaf:debug_cache_dir_conflict",
-        ),
     }
 
 cache_dir = struct(
