@@ -7,10 +7,8 @@ that _should be ok_ to use, but not yet for production.
 Some of the features are experimental, most of them will be default in future
 releases and some of them might get discontinued.
 
-As of now, `--config=canary` enables:
- - `--toolchain_from_sources`: Build (some) build time dependencies from
-     sources, like `toybox`.
-
+See [canary.bazelrc](../bazelrc/canary.bazelrc) for the flags currently enabled
+by `--config=canary`.
 
 To opt-in a local workspace without having to pass the command line flag for
 every invocation, add to `user.bazelrc`:

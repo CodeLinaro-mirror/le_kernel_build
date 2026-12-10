@@ -21,8 +21,6 @@ build --flag_alias=experimental_gzip_is_pigz=@kleaf//build/kernel/kleaf:gzip_is_
 build --flag_alias=noexperimental_gzip_is_pigz=no@kleaf//build/kernel/kleaf:gzip_is_pigz
 build --flag_alias=gzip_is_pigz=@kleaf//build/kernel/kleaf:gzip_is_pigz
 build --flag_alias=nogzip_is_pigz=no@kleaf//build/kernel/kleaf:gzip_is_pigz
-build --flag_alias=toolchain_from_sources=@kleaf//build/kernel/kleaf:toolchain_from_sources
-build --flag_alias=notoolchain_from_sources=no@kleaf//build/kernel/kleaf:toolchain_from_sources
 build --flag_alias=depmod_from_sources=@kleaf//build/kernel/kleaf:depmod_from_sources
 build --flag_alias=nodepmod_from_sources=no@kleaf//build/kernel/kleaf:depmod_from_sources
 build --flag_alias=dtc_from_sources=@kleaf//build/kernel/kleaf:dtc_from_sources
