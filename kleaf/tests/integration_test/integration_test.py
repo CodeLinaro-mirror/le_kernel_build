@@ -1434,6 +1434,87 @@ class QuickIntegrationTest(KleafIntegrationTestBase):
             stderr
         )
 
+    def test_python_dont_write_bytecode_no_invalidation(self):
+        """Tests that Python targets do not write __pycache__ or invalidate Bazel analysis.
+
+        See b/595183865."""
+        env = dict(os.environ)
+        env.pop("PYTHONDONTWRITEBYTECODE", None)
+        env["KLEAF_BAZELRC_SUBDIR"] = "integration_test"
+
+        # Use tools/bazel (bazel.sh -> py3-cmd) rather than the py_binary
+        # :wrapper so this test exercises the real CLI entrypoint with
+        # PYTHONDONTWRITEBYTECODE unset in the caller environment.
+        def bazel_cmd(command: str, command_args: list[str]) -> list[str]:
+            return (
+                ["tools/bazel", f"--bazelrc={self._bazel_rc.name}", command]
+                + list(arguments.bazel_wrapper_args)
+                + command_args
+            )
+
+        python_dirs = list(
+            pathlib.Path("prebuilts/clang/host/linux-x86").glob("clang-*/python3")
+        )
+        pycache_before = {
+            p
+            for py_dir in python_dirs
+            for p in py_dir.rglob("__pycache__")
+        }
+
+        # Verify bazel run sets PYTHONDONTWRITEBYTECODE=1 even when unset in caller env.
+        Exec.check_call(
+            bazel_cmd(
+                "run",
+                ["//build/kernel/kleaf/tests/hermetic_test:python_dont_write_bytecode_test"],
+            ),
+            env=env,
+        )
+
+        Exec.check_call(
+            bazel_cmd(
+                "build",
+                [
+                    "//build/kernel/kleaf:check_declared_output_list",
+                    "//build/kernel/kleaf:check_declared_output_list_test",
+                ],
+            ),
+            env=env,
+        )
+        Exec.check_call(
+            bazel_cmd(
+                "run",
+                ["//build/kernel/kleaf:check_declared_output_list", "--", "--help"],
+            ),
+            env=env,
+            stdout=subprocess.DEVNULL,
+        )
+        popen = Exec.popen(
+            bazel_cmd(
+                "test",
+                ["//build/kernel/kleaf:check_declared_output_list_test"],
+            ),
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        _, stderr = popen.communicate()
+        self.assertEqual(0, popen.returncode, stderr)
+        self.assertIn(
+            "(0 packages loaded, 0 targets configured)",
+            stderr,
+        )
+
+        pycache_after = {
+            p
+            for py_dir in python_dirs
+            for p in py_dir.rglob("__pycache__")
+        }
+        self.assertEqual(
+            set(),
+            pycache_after - pycache_before,
+            "Unexpected __pycache__ created in prebuilt Clang Python",
+        )
+
 
 class QuickIntegrationHostTest(KleafIntegrationTestBase):
     """Similar to QuickIntegrationTest but with host dependencies."""
