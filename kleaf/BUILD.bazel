@@ -415,14 +415,6 @@ bool_flag(
 
 # No-op. Do not set it explicitly.
 bool_flag(
-    name = "toolchain_from_sources",
-    build_setting_default = True,
-    error_message = "--notoolchain_from_sources is no longer supported.",
-    visibility = ["//build/kernel:__pkg__"],
-)
-
-# No-op. Do not set it explicitly.
-bool_flag(
     name = "depmod_from_sources",
     build_setting_default = True,
     error_message = "--nodepmod_from_sources is no longer supported.",
