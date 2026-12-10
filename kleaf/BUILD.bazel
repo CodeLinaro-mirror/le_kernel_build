@@ -445,14 +445,6 @@ bool_flag(
     visibility = ["//build/kernel/kleaf/impl:__pkg__"],
 )
 
-# No-op. Do not set it explicitly.
-bool_flag(
-    name = "gzip_is_pigz",
-    build_setting_default = True,
-    error_message = "--nogzip_is_pigz is no longer supported.",
-    visibility = ["//build/kernel:__pkg__"],
-)
-
 # Debug options
 
 # Flag to control whether enable debug features in the kernel
