@@ -15,6 +15,7 @@
 """Tests on hermetic_* rules."""
 
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@rules_python//python:defs.bzl", "py_test")
 load("//build/kernel/kleaf:hermetic_tools.bzl", "hermetic_genrule")
 
 test_suite(
@@ -45,6 +46,16 @@ hermetic_genrule(
     # llvm-readelf comes from the resolved CC toolchain.
     cmd = "llvm-readelf --version > $@",
     use_cc_toolchain = True,
+)
+
+py_test(
+    name = "python_dont_write_bytecode_test",
+    timeout = "short",
+    srcs = ["python_dont_write_bytecode_test.py"],
+    tags = ["manual"],
+    deps = [
+        "@io_abseil_py//absl/testing:absltest",
+    ],
 )
 
 build_test(
