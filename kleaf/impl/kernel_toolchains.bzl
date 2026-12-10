@@ -362,11 +362,6 @@ kernel_toolchains = rule(
         "target_toolchain": attr.label(
             providers = [KernelPlatformToolchainInfo],
         ),
-        # This is not used, but the dependency ensures that if
-        # --noincompatible_kernel_use_resolved_toolchains is specified, an error message is printed.
-        "_kernel_use_resolved_toolchains": attr.label(
-            default = "//build/kernel/kleaf:incompatible_kernel_use_resolved_toolchains",
-        ),
         "_platform_cpu_arm": attr.label(default = "@platforms//cpu:arm"),
         "_platform_cpu_arm64": attr.label(default = "@platforms//cpu:arm64"),
         "_platform_cpu_i386": attr.label(default = "@platforms//cpu:i386"),
