@@ -407,14 +407,6 @@ config_setting(
 
 # No-op. Do not set it explicitly.
 bool_flag(
-    name = "incompatible_kernel_use_resolved_toolchains",
-    build_setting_default = True,
-    error_message = "--noincompatible_kernel_use_resolved_toolchains is no longer supported.",
-    visibility = ["//visibility:public"],
-)
-
-# No-op. Do not set it explicitly.
-bool_flag(
     name = "incompatible_disable_hermetic_tools_symlink_source",
     build_setting_default = True,
     error_message = "--noincompatible_disable_hermetic_tools_symlink_source is no longer supported.",
