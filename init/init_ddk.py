@@ -237,15 +237,6 @@ class KleafProjectSetter:
             )
             module_bazel_content += self._get_local_path_overrides()
 
-            # https://github.com/bazelbuild/bazel/issues/22579
-            # @@rules_cc is implicitly added in a fallback
-            # WORKSPACE file if the file doesn't exist.
-            # Work around the issue by adding an empty file.
-            if (not (self.ddk_workspace / "WORKSPACE").is_file() and
-                not (self.ddk_workspace / "WORKSPACE.bazel").is_file() and
-                    not (self.ddk_workspace / "WORKSPACE.bzlmod").is_file()):
-                (self.ddk_workspace / "WORKSPACE.bzlmod").touch()
-
         if self.prebuilts_dir:
             module_bazel_content += "\n"
             module_bazel_content += _LOCAL_PREBUILTS_CONTENT_TEMPLATE.format(
