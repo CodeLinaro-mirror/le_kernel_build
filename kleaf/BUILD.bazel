@@ -413,14 +413,6 @@ bool_flag(
     visibility = ["//visibility:public"],
 )
 
-# No longer supported.
-bool_flag(
-    name = "workaround_btrfs_b292212788",
-    build_setting_default = False,
-    error_message = "--workaround_btrfs_b292212788 is no longer supported.",
-    visibility = ["//build/kernel:__pkg__"],
-)
-
 # No-op. Do not set it explicitly.
 bool_flag(
     name = "toolchain_from_sources",
