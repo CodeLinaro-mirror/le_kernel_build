@@ -957,18 +957,6 @@ exports_files(
 )
 
 alias(
-    name = "docs",
-    actual = "//build/kernel/kleaf/docs",
-    deprecation = "Use //build/kernel/kleaf/docs instead.",
-)
-
-alias(
-    name = "docs_server",
-    actual = "//build/kernel/kleaf/docs:docs_dist",
-    deprecation = "Use //build/kernel/kleaf/docs:docs_dist instead.",
-)
-
-alias(
     name = "docs_dist",
     actual = "//build/kernel/kleaf/docs:docs_dist",
     deprecation = "Use //build/kernel/kleaf/docs:docs_dist instead.",
