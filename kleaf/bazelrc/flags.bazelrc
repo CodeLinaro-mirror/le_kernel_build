@@ -17,8 +17,6 @@
 # flags that control toolchains
 build --flag_alias=incompatible_kernel_module_fail=@kleaf//build/kernel/kleaf:incompatible_kernel_module_fail
 build --flag_alias=noincompatible_kernel_module_fail=no@kleaf//build/kernel/kleaf:incompatible_kernel_module_fail
-build --flag_alias=depmod_from_sources=@kleaf//build/kernel/kleaf:depmod_from_sources
-build --flag_alias=nodepmod_from_sources=no@kleaf//build/kernel/kleaf:depmod_from_sources
 build --flag_alias=dtc_from_sources=@kleaf//build/kernel/kleaf:dtc_from_sources
 build --flag_alias=nodtc_from_sources=no@kleaf//build/kernel/kleaf:dtc_from_sources
 build --flag_alias=pahole_from_sources=@kleaf//build/kernel/kleaf:pahole_from_sources

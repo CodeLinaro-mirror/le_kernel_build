@@ -108,8 +108,6 @@ executable_dispatcher(
 executable_dispatcher(
     name = "depmod",
     src = "@kmod//:depmod",
-    # Prevents --nodepmod_from_sources from being set, and print a nice error message if so.
-    data = ["//build/kernel/kleaf:depmod_from_sources"],
     visibility = ["//build/kernel:__subpackages__"],
 )
 
