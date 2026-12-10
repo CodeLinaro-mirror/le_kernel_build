@@ -120,8 +120,6 @@ executable_dispatcher(
 executable_dispatcher(
     name = "dtc",
     src = "@dtc",
-    # Prevents --nodtc_from_sources from being set, and print a nice error message if so.
-    data = ["//build/kernel/kleaf:dtc_from_sources"],
     visibility = ["//visibility:private"],
 )
 
