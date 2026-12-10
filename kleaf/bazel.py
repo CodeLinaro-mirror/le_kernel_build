@@ -314,13 +314,6 @@ class BazelWrapper(KleafHelpPrinter):
 
         # Arguments known by this bazel wrapper.
         group.add_argument(
-            "--experimental_strip_sandbox_path",
-            action="store_true",
-            help=textwrap.dedent("""\
-                Deprecated; use --strip_execroot.
-                Strip sandbox path from output.
-                """))
-        group.add_argument(
             "--strip_execroot", action="store_true",
             help="Strip execroot from output.")
         group.add_argument(
@@ -479,13 +472,6 @@ class BazelWrapper(KleafHelpPrinter):
         # Skip startup options (before command) and target_patterns (after --)
         self.known_args, self.transformed_command_args = parser.parse_known_args(
             self.command_args)
-
-        if self.known_args.experimental_strip_sandbox_path:
-            sys.stderr.write(
-                "WARNING: --experimental_strip_sandbox_path is deprecated; use "
-                "--strip_execroot.\n"
-            )
-            self.known_args.strip_execroot = True
 
         if self.known_args.strip_execroot:
             # Force enable color now that we are piping the stderr / stdout.
