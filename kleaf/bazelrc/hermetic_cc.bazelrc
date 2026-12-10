@@ -14,10 +14,6 @@
 
 # --config=hermetic_cc: Use hermetic CC toolchain. This is the default.
 
-# Use --platforms to select toolchains, not the legacy --cpu --cross_top --compiler.
-# See https://bazel.build/concepts/platforms#cxx
-build:hermetic_cc --incompatible_enable_cc_toolchain_resolution
-
 # Do not use host toolchain
 build:hermetic_cc --action_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
 
